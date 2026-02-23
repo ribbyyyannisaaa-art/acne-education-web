@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Acne Beginner Care</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e8f5e9, #ffffff);
+}
+.app {
+    max-width: 450px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+.header {
+    background: #2d6a4f;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+.content {
+    padding: 20px;
+}
+.card {
+    background: #f1faee;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+h2 {
+    font-size: 18px;
+    color: #1b4332;
+    margin-top: 0;
+}
+p, li {
+    font-size: 14px;
+    line-height: 1.6;
+}
+select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 14px;
+    margin-top: 8px;
+}
+button {
+    background: #52b788;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #40916c;
+}
+.result {
+    display: none;
+    margin-top: 15px;
+    background: #c6f6d5;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 14px;
+}
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+    <h1>Acne Beginner Care</h1>
+    <p>Aplikasi Edukasi Jerawat untuk Pemula</p>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h2>🧴 Pilih Tipe Kulit</h2>
+<select id="kulit">
+<option value="">-- Pilih Tipe Kulit --</option>
+<option value="kering">Kulit Kering</option>
+<option value="berminyak">Kulit Berminyak</option>
+<option value="kombinasi">Kulit Kombinasi</option>
+<option value="sensitif">Kulit Sensitif</option>
+</select>
+<button onclick="rekomendasi()">Lihat Rekomendasi Produk</button>
+<div class="result" id="hasil"></div>
+</div>
+
+<div class="card">
+<h2>✨ Tata Cara Memakai Skincare yang Benar</h2>
+<b>PAGI HARI:</b>
+<ol>
+<li><b>Cuci tangan</b> → agar bakteri tidak berpindah ke wajah</li>
+<li><b>Facial wash</b> → pijat lembut ±30 detik, bilas air bersih</li>
+<li><b>Toner</b> → tuang ke tangan/kapas, tepuk pelan</li>
+<li><b>Serum / obat jerawat</b> → 2–3 tetes, fokus area jerawat</li>
+<li><b>Moisturizer</b> → secukupnya untuk mengunci kelembapan</li>
+<li><b>Sunscreen</b> → 2 jari, wajib sebelum keluar rumah</li>
+</ol>
+
+<b>MALAM HARI:</b>
+<ol>
+<li>Cuci tangan</li>
+<li>Facial wash</li>
+<li>Toner</li>
+<li>Serum / obat jerawat</li>
+<li>Moisturizer (tanpa sunscreen)</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>📌 Tips Penting untuk Pemula</h2>
+<ul>
+<li>Gunakan skincare <b>secara rutin</b>, jangan loncat-loncat</li>
+<li>Jangan memencet jerawat</li>
+<li>Jika perih/iritasi, hentikan pemakaian</li>
+<li>Hasil skincare butuh waktu (2–4 minggu)</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+Acne Beginner Care • Edukasi Kulit Sehat
+</footer>
+
+</div>
+
+<script>
+function rekomendasi() {
+    let kulit = document.getElementById("kulit").value;
+    let hasil = document.getElementById("hasil");
+    hasil.style.display = "block";
+
+    if (kulit === "") {
+        hasil.innerHTML = "Silakan pilih tipe kulit terlebih dahulu.";
+    }
+
+    else if (kulit === "kering") {
+        hasil.innerHTML = `
+        <b>KULIT KERING</b><br><br>
+        🧼 Facial Wash:<br>
+        - Hada Labo Gokujyun Face Wash<br>
+        - Cetaphil Gentle Cleanser<br>
+        - Simple Hydrating Cleanser<br><br>
+
+        💧 Toner:<br>
+        - Hada Labo Gokujyun Lotion<br>
+        - Skintific Hydrating Toner<br>
+        - Somethinc Supple Power Toner<br><br>
+
+        🧴 Moisturizer:<br>
+        - Wardah Aloe Hydramild Gel<br>
+        - Skintific 5X Ceramide<br>
+        - Simple Hydrating Light Moisturizer<br><br>
+
+        ☀ Sunscreen:<br>
+        - Wardah UV Shield SPF 50<br>
+        - Skin Aqua UV Moisture Milk<br>
+        - Azarine Hydrasoothe Sunscreen
+        `;
+    }
+
+    else if (kulit === "berminyak") {
+        hasil.innerHTML = `
+        <b>KULIT BERMINYAK</b><br><br>
+        🧼 Facial Wash:<br>
+        - Acnes Creamy Wash<br>
+        - Emina Bright Stuff Cleanser<br>
+        - Cetaphil Oily Skin Cleanser<br><br>
+
+        💧 Toner:<br>
+        - Emina Skin Buddy Toner<br>
+        - Wardah Acnederm Toner<br>
+        - Somethinc Glow Maker Toner<br><br>
+
+        🧴 Moisturizer:<br>
+        - Emina Moisturizing Gel<br>
+        - Wardah Acnederm Gel<br>
+        - Skintific Gel Moisturizer<br><br>
+
+        ☀ Sunscreen:<br>
+        - Azarine Hydrasoothe SPF 45<br>
+        - Wardah UV Shield SPF 50<br>
+        - Skin Aqua UV Gel
+        `;
+    }
+
+    else if (kulit === "kombinasi") {
+        hasil.innerHTML = `
+        <b>KULIT KOMBINASI</b><br><br>
+        🧼 Facial Wash:<br>
+        - Cetaphil Gentle Cleanser<br>
+        - Hada Labo Mild Face Wash<br>
+        - Simple Refreshing Cleanser<br><br>
+
+        💧 Toner:<br>
+        - Emina Bright Stuff Toner<br>
+        - Wardah Hydrating Toner<br>
+        - Somethinc Supple Power Toner<br><br>
+
+        🧴 Moisturizer:<br>
+        - Wardah Light Moisturizer<br>
+        - Skintific Gel Moisturizer<br>
+        - Simple Light Moisturizer<br><br>
+
+        ☀ Sunscreen:<br>
+        - Wardah UV Shield SPF 30<br>
+        - Skin Aqua UV Gel<br>
+        - Azarine Sunscreen
+        `;
+    }
+
+    else if (kulit === "sensitif") {
+        hasil.innerHTML = `
+        <b>KULIT SENSITIF</b><br><br>
+        🧼 Facial Wash:<br>
+        - Cetaphil Gentle Skin Cleanser<br>
+        - Physiogel Cleanser<br>
+        - Hada Labo Mild Face Wash<br><br>
+
+        💧 Toner:<br>
+        - Hada Labo Mild Lotion<br>
+        - Skintific Barrier Toner<br>
+        - Simple Soothing Toner<br><br>
+
+        🧴 Moisturizer:<br>
+        - Physiogel Daily Moisture<br>
+        - Skintific Barrier Cream<br>
+        - Simple Hydrating Moisturizer<br><br>
+
+        ☀ Sunscreen:<br>
+        - Skin Aqua UV Mild Milk<br>
+        - Wardah UV Shield Sensitive<br>
+        - Azarine Sensitive Sunscreen
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
